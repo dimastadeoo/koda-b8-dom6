@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+        }
+
+        body{
+            background: #9ec15d;
+            min-width: 100vh;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .gelas{
+            position: relative;
+        }
+
+        .glass{
+            width: 200px;
+            height: 200px;
+            position: relative;
+            border-bottom-left-radius: 30%;
+            border-bottom-right-radius:30%;
+            border: black 2px solid;
+            margin-right: 50px;
+            overflow: hidden;
+        }
+        .gagang{
+            position: absolute;
+            border: black 2px solid;
+            width: 48px;
+            right: 0;
+            border-bottom-right-radius: 30px;
+            border-top-right-radius: 30px;
+            top: 30px;
+            height: 100px;
+        }
+        .glass > div{
+            bottom: 0;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 80%;
+            color: white;
+            font-weight: 600;
+            font-size: 24px;
+
+        }
+
+        .tea{
+            background: #b17403;
+        }
+        .coffe{
+            background: #1b1818;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gelas">
+            <div class="gagang">
+
+            </div>
+            <div class="glass">
+                <div class="tea">
+                    Teh
+                </div>
+            </div>
+        </div>
+        <div class="gelas">
+            <div class="gagang">
+
+            </div>
+            <div class="glass">
+                <div class="coffe">
+                    Coffe
+                </div>
+            </div>
+        </div>
+        <div class="gelas">
+            <div class="gagang">
+
+            </div>
+            <div class="glass">
+                <div class="">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const gelas = document.querySelectorAll(".glass")
+
+        let tampungKlik = {
+            status: false,
+            jenis: "",
+            Teks: ""
+        }
+
+        gelas.forEach((glass) =>{
+            glass.addEventListener('click', function(){
+                const isiAir = this.querySelector('div')
+
+                if(!tampungKlik.status){
+                    if(isiAir.className.trim() !== ""){
+                        tampungKlik.status = true
+                        tampungKlik.Teks = isiAir.innerText
+
+                        if (isiAir.classList.contains('tea')) {
+                            tampungKlik.jenis = 'tea';
+                        } else if (isiAir.classList.contains('coffe')) {
+                            tampungKlik.jenis = 'coffe';
+                        }
+
+                        isiAir.className = ""
+                        isiAir.innerText = ""
+                    }
+                }else{
+                    if(isiAir.className.trim() === ""){
+                        isiAir.className = tampungKlik.jenis
+                        isiAir.innerText = tampungKlik.Teks
+
+                        tampungKlik.status = false
+                        tampungKlik.jenis =""
+                        tampungKlik.Teks = ""
+                    }
+                }
+
+            })
+        })
+    </script>
+</body>
+</html>
